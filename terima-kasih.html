@@ -8,45 +8,54 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FAFAFA; }
-        .brand-btn { background: linear-gradient(180deg, #7860DC 0%, #5B43C0 100%); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 10px 28px -8px rgba(110,86,207,0.42); }
+        :root {
+            --bg: #F7F7FB; --card: #FFFFFF; --border: rgba(15,23,42,0.1); --text: #0F172A; --muted: #64748B; --input-bg: #FFFFFF; --nav-bg: rgba(255,255,255,0.9); --accent-soft: #5B43C0; --subbox: #F8FAFC;
+        }
+        [data-theme="dark"] {
+            --bg: #09090B; --card: #12111A; --border: rgba(255,255,255,0.1); --text: #FAFAFA; --muted: #A1A1AA; --input-bg: #0D0C14; --nav-bg: rgba(9,9,11,0.9); --accent-soft: #9E8CFC; --subbox: #0D0C14;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); transition: background .2s, color .2s; }
+        .brand-btn { background: linear-gradient(180deg, #7860DC 0%, #5B43C0 100%); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 10px 28px -8px rgba(110,86,207,0.38); }
         .brand-btn:hover { background: linear-gradient(180deg, #6E56CF 0%, #4E38AE 100%); }
-        .dark-card { background: linear-gradient(180deg, #171622, #12111A); border: 1px solid rgba(255,255,255,0.08); }
-        .dark-input { background: #0D0C14; border: 1px solid rgba(255,255,255,0.13); color: #FAFAFA; }
-        .dark-input:focus { border-color: #9E8CFC; outline: none; }
+        .theme-card { background: var(--card); border: 1px solid var(--border); }
+        .theme-input { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); }
+        .theme-input:focus { border-color: #6E56CF; outline: none; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <header class="border-b border-white/10 bg-[#050506]/90 backdrop-blur-md">
+    <header class="border-b sticky top-0 z-20 backdrop-blur-md" style="background:var(--nav-bg); border-color:var(--border);">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="font-extrabold text-sm text-white">Flow Content Studio V.10</a>
-            <span class="text-[11px] font-bold text-purple-300 bg-purple-500/15 border border-purple-500/30 px-3 py-1 rounded-full">Flowsstack Technology</span>
+            <a href="index.html" class="font-extrabold text-sm">Flow Content Studio V.10</a>
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="themeToggleBtn" onclick="toggleSiteTheme()" class="w-9 h-9 rounded-xl border flex items-center justify-center" style="border-color:var(--border); background:var(--card); color:var(--text);" title="Ganti tema Light / Dark"></button>
+                <span class="text-[11px] font-bold px-3 py-1 rounded-full border" style="color:var(--accent-soft); background:rgba(110,86,207,0.1); border-color:rgba(110,86,207,0.25);">Flowsstack Technology</span>
+            </div>
         </div>
     </header>
 
     <main class="flex-grow max-w-2xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="dark-card rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+        <div class="theme-card rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
             <div class="text-center space-y-2">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-2xl">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 text-emerald-600 border border-emerald-500/25 flex items-center justify-center text-2xl">
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
-                <span class="inline-block text-[11px] font-extrabold uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Pembayaran Terkonfirmasi</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Selamat Datang di Flow Content Studio!</h1>
-                <p class="text-xs sm:text-sm text-zinc-400">Masukkan email pembelian Anda untuk membuka akses aplikasi.</p>
+                <span class="inline-block text-[11px] font-extrabold uppercase text-emerald-600 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Pembayaran Terkonfirmasi</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">Selamat Datang di Flow Content Studio!</h1>
+                <p class="text-xs sm:text-sm" style="color:var(--muted);">Masukkan email pembelian Anda untuk membuka akses aplikasi.</p>
             </div>
 
-            <div id="verifyBox" class="bg-[#0a0a0c] border border-white/10 rounded-2xl p-4 space-y-3">
-                <label class="block text-xs font-bold text-zinc-300">Email Pembelian Anda</label>
+            <div id="verifyBox" class="border rounded-2xl p-4 space-y-3" style="background:var(--subbox); border-color:var(--border);">
+                <label class="block text-xs font-bold">Email Pembelian Anda</label>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="email" id="verifyEmailInput" placeholder="nama@gmail.com" class="flex-1 px-4 py-2.5 rounded-xl dark-input text-sm font-medium">
+                    <input type="email" id="verifyEmailInput" placeholder="nama@gmail.com" class="flex-1 px-4 py-2.5 rounded-xl theme-input text-sm font-medium">
                     <button type="button" onclick="unlockAccess()" class="brand-btn text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">Buka Akses</button>
                 </div>
             </div>
 
             <div id="accessUnlockedBox" class="hidden space-y-5">
-                <div class="bg-purple-500/10 border border-purple-500/25 rounded-2xl p-4 text-xs text-purple-200 space-y-2">
-                    <div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Panduan Buka Aplikasi Pertama Kali:</div>
+                <div class="border rounded-2xl p-4 text-xs space-y-2" style="background:rgba(110,86,207,0.08); border-color:rgba(110,86,207,0.25);">
+                    <div class="font-extrabold text-sm flex items-center gap-2" style="color:var(--accent-soft);"><i class="fa-solid fa-circle-info"></i> Panduan Buka Aplikasi Pertama Kali:</div>
                     <ol class="list-decimal pl-5 space-y-1">
                         <li>Klik tombol <b>Buka Flow Content Studio V.10</b> di bawah.</li>
                         <li>Jika menggunakan versi Google Apps Script dan muncul notifikasi <i>"Aplikasi ini dibuat oleh orang lain"</i>, itu normal — klik <b>Lanjutkan</b> lalu login dengan akun Google Anda.</li>
@@ -55,7 +64,7 @@
                 </div>
 
                 <!-- Ganti href ke URL deploy Google Apps Script Anda jika ingin menggunakan versi GAS -->
-                <a href="app.html" class="w-full brand-btn text-white font-extrabold text-sm py-4 rounded-2xl shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 transition-all">
+                <a href="app.html" class="w-full brand-btn text-white font-extrabold text-sm py-4 rounded-2xl flex items-center justify-center gap-2 transition-all">
                     <i class="fa-solid fa-rocket"></i>
                     <span>Buka Flow Content Studio V.10 Sekarang</span>
                 </a>
@@ -63,11 +72,23 @@
         </div>
     </main>
 
-    <footer class="py-6 text-center text-xs text-zinc-500">
-        <span class="font-semibold text-zinc-300">contentstudio.flowsstack.com</span> · Powered by <a href="https://www.flowsstack.id" target="_blank" rel="noopener" class="font-bold text-purple-400 hover:underline">Flowsstack Technology</a> © 2026
+    <footer class="py-6 text-center text-xs" style="color:var(--muted);">
+        <span class="font-semibold" style="color:var(--text);">contentstudio.flowsstack.com</span> · Powered by <a href="https://www.flowsstack.id" target="_blank" rel="noopener" class="font-bold hover:underline" style="color:var(--accent-soft);">Flowsstack Technology</a> © 2026
     </footer>
 
     <script>
+        function applySiteTheme(theme) {
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            else document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('flowsstack_theme', theme);
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun text-xs"></i>' : '<i class="fa-solid fa-moon text-xs"></i>';
+        }
+        function toggleSiteTheme() {
+            applySiteTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+        applySiteTheme(localStorage.getItem('flowsstack_theme') || 'light');
+
         function unlockAccess() {
             const email = document.getElementById('verifyEmailInput').value.trim();
             if (!email || !email.includes('@')) {
