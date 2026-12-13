@@ -13,49 +13,46 @@
         :root {
             --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
             --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-            --fs-display: clamp(2.55rem, 1.55rem + 4.6vw, 4.85rem);
-            --fs-h2: clamp(2rem, 1.35rem + 2.7vw, 3.35rem);
-            --fs-h3: 1.1875rem;
-            --fs-lead: clamp(1.0625rem, 1rem + .35vw, 1.25rem);
-            --fs-body: 1.0625rem;
+            --fs-display: clamp(2.55rem, 1.55rem + 4.6vw, 4.75rem);
+            --fs-h2: clamp(2rem, 1.35rem + 2.7vw, 3.3rem);
+            --fs-h3: 1.125rem;
+            --fs-lead: clamp(1.0625rem, 1rem + .35vw, 1.2rem);
+            --fs-body: 1.02rem;
             --fs-sm: .9375rem;
             --fs-xs: .8125rem;
-            --fs-label: .75rem;
 
-            --bg: #050506;
-            --bg-2: #0a0a0c;
-            --surface: #111114;
-            --surface-2: #17171c;
-            --surface-3: #1e1e25;
-            --border: rgba(255,255,255,0.07);
-            --border-2: rgba(255,255,255,0.12);
-            --highlight: inset 0 1px 0 rgba(255,255,255,0.06);
-            --shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 20px 50px -24px rgba(0,0,0,0.9);
+            /* Deep Obsidian-Indigo Canvas (Anti-AI-Slop Calibrated) */
+            --bg: #09090B;
+            --bg-2: #0D0C14;
+            --surface: #12111A;
+            --surface-2: #171622;
+            --surface-3: #1E1C2B;
+            --border: rgba(255,255,255,0.075);
+            --border-2: rgba(255,255,255,0.13);
+            --highlight: inset 0 1px 0 rgba(255,255,255,0.07);
+            --shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 24px 56px -24px rgba(0,0,0,0.92);
 
-            --text: #fafafa;
-            --text-2: #d4d4d8;
-            --muted: #a1a1aa;
-            --dim: #8b8b95;
+            --text: #FAFAFA;
+            --text-2: #D4D4D8;
+            --muted: #A1A1AA;
+            --dim: #71717A;
 
-            /* Purple Accent Palette (Flowsstack) */
-            --accent: #7c3aed;
-            --accent-2: #a855f7;
-            --accent-3: #c084fc;
-            --accent-4: #e879f9;
-            --on-cta: #ffffff;
-            --grad-text: linear-gradient(95deg, #8b5cf6 0%, #a855f7 38%, #c084fc 72%, #e879f9 100%);
-            --grad-cta: linear-gradient(100deg, #7c3aed 0%, #9333ea 100%);
-            --grad-logo: linear-gradient(135deg, #c084fc 0%, #9333ea 55%, #6d28d9 100%);
-            --glow: rgba(139,92,246,0.38);
-            --glow-soft: rgba(139,92,246,0.14);
-            --success: #34d399;
-            --info: #8b93ff;
+            /* Modern Royal Indigo-Violet (Linear / Raycast Inspired) */
+            --accent: #6E56CF;
+            --accent-hover: #5E47BE;
+            --accent-soft: #9E8CFC;
+            --accent-tint: rgba(110, 86, 207, 0.14);
+            --accent-border: rgba(158, 140, 252, 0.28);
+            --grad-text: linear-gradient(135deg, #FFFFFF 0%, #E3DCFF 48%, #9E8CFC 100%);
+            --grad-cta: linear-gradient(180deg, #7860DC 0%, #5B43C0 100%);
+            --grad-logo: linear-gradient(135deg, #8E75FF 0%, #5B43C0 100%);
+            --glow: rgba(110, 86, 207, 0.42);
+            --success: #34D399;
 
             --max: 1200px;
             --gutter: 20px;
             --r-sm: 12px;
             --r: 18px;
-            --r-lg: 26px;
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { background: var(--bg); color: var(--text); font-family: var(--font-body); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
@@ -67,37 +64,50 @@
         .grad { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
         /* Buttons & Badges */
-        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; font-size: var(--fs-xs); font-weight: 600; background: var(--surface-2); border: 1px solid var(--border-2); color: var(--text-2); }
-        .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; border-radius: 14px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
-        .btn:active { transform: translateY(1px); }
-        .btn-sm { padding: 9px 16px; font-size: var(--fs-xs); border-radius: 11px; }
-        .btn-lg { padding: 15px 26px; font-size: var(--fs-sm); }
-        .btn-cta { background: var(--grad-cta); color: var(--on-cta); box-shadow: 0 10px 30px -8px var(--glow), var(--highlight); }
-        .btn-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 36px -6px var(--glow); }
-        .btn-ghost { background: var(--surface-2); border: 1px solid var(--border-2); color: var(--text); }
-        .btn-ghost:hover { background: var(--surface-3); }
-        .btn-price { background: rgba(0,0,0,0.28); padding: 3px 9px; border-radius: 8px; font-size: var(--fs-xs); }
+        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; font-size: var(--fs-xs); font-weight: 600; background: rgba(23, 22, 34, 0.85); border: 1px solid var(--border-2); color: var(--text-2); backdrop-filter: blur(8px); }
+        .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-soft); box-shadow: 0 0 10px var(--accent-soft); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; border-radius: 12px; transition: transform .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s ease, background .2s ease; }
+        .btn:active { transform: scale(0.98); }
+        .btn-sm { padding: 8px 15px; font-size: var(--fs-xs); border-radius: 10px; }
+        .btn-lg { padding: 14px 24px; font-size: var(--fs-sm); }
+        .btn-cta { background: var(--grad-cta); color: #fff; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 10px 28px -8px var(--glow); }
+        .btn-cta:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 16px 36px -6px var(--glow); }
+        .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border-2); color: var(--text); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+        .btn-price { background: rgba(0,0,0,0.26); padding: 2px 8px; border-radius: 6px; font-size: var(--fs-xs); font-weight: 700; }
 
         /* Sticky Navbar */
-        .nav { position: sticky; top: 0; z-index: 50; height: 68px; display: flex; align-items: center; border-bottom: 1px solid transparent; transition: background .2s, border-color .2s; background: rgba(5,5,6,0.72); backdrop-filter: blur(14px); }
-        .nav.scrolled { background: rgba(5,5,6,0.94); border-bottom-color: var(--border); }
+        .nav { position: sticky; top: 0; z-index: 50; height: 68px; display: flex; align-items: center; border-bottom: 1px solid transparent; transition: background .2s, border-color .2s; background: rgba(9,9,11,0.65); backdrop-filter: blur(16px); }
+        .nav.scrolled { background: rgba(9,9,11,0.92); border-bottom-color: var(--border); }
         .nav .wrap { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-        .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -.02em; }
-        .brand-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--grad-logo); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px -4px var(--glow); }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; letter-spacing: -.02em; }
+        .brand-logo { width: 32px; height: 32px; border-radius: 9px; background: var(--grad-logo); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px -4px var(--glow); }
         .nav-links { display: none; align-items: center; gap: 26px; font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
         .nav-links a:hover { color: var(--text); }
         @media (min-width: 860px) { .nav-links { display: flex; } }
 
-        /* Hero */
-        .hero { position: relative; padding: clamp(54px, 7vw, 96px) 0 40px; overflow: hidden; }
-        .hero-bg { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 0%, rgba(124,58,237,0.20) 0%, rgba(5,5,6,0) 72%); pointer-events: none; }
-        .hero-inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
-        h1.display { font-family: var(--font-display); font-size: var(--fs-display); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; max-width: 920px; }
-        .lead { font-size: var(--fs-lead); color: var(--text-2); max-width: 720px; line-height: 1.65; }
-        .lp-new { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 7px; border-radius: 99px; background: var(--surface-2); border: 1px solid rgba(168,85,247,0.35); font-size: var(--fs-xs); color: var(--text-2); transition: border-color .2s; }
-        .lp-new:hover { border-color: var(--accent-2); }
-        .lp-new b { background: var(--grad-cta); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 99px; letter-spacing: .04em; }
+        /* Hero with Architectural Indigo Wave & Mesh */
+        .hero { position: relative; padding: clamp(56px, 7vw, 96px) 0 44px; overflow: hidden; }
+        .hero-bg {
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                radial-gradient(65% 50% at 50% 0%, rgba(110, 86, 207, 0.24) 0%, rgba(45, 31, 99, 0.12) 45%, transparent 78%),
+                linear-gradient(180deg, #0D0B18 0%, #09090B 100%);
+        }
+        .hero-wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.7; }
+        .hero-grid {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 75% 60% at 50% 15%, #000 10%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 15%, #000 10%, transparent 80%);
+        }
+        .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+        h1.display { font-size: var(--fs-display); font-weight: 800; letter-spacing: -.035em; line-height: 1.06; max-width: 900px; }
+        .lead { font-size: var(--fs-lead); color: var(--text-2); max-width: 68ch; line-height: 1.65; }
+        .lp-new { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 99px; background: rgba(23,22,34,0.85); border: 1px solid var(--accent-border); font-size: var(--fs-xs); color: var(--text-2); transition: border-color .2s; }
+        .lp-new:hover { border-color: var(--accent-soft); }
+        .lp-new b { background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; letter-spacing: .05em; }
         .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
         .ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
         .ticks li { display: inline-flex; align-items: center; gap: 7px; }
@@ -105,64 +115,65 @@
 
         /* 3-Phone Stage */
         .stage { position: relative; width: 100%; max-width: 1040px; margin: 36px auto 0; display: flex; justify-content: center; align-items: flex-end; gap: 18px; padding: 20px 0 10px; }
-        .stage-glow { position: absolute; width: 64%; height: 70%; bottom: 5%; left: 18%; background: radial-gradient(circle, rgba(139,92,246,0.34) 0%, transparent 70%); filter: blur(50px); pointer-events: none; }
-        .phone { position: relative; background: linear-gradient(160deg, #2a2a31, #0e0e11); padding: 8px; border-radius: 36px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.95); }
-        .phone-screen { position: relative; aspect-ratio: 9/16; border-radius: 29px; overflow: hidden; background: #09090d; display: flex; flex-direction: column; justify-content: space-between; }
+        .stage-glow { position: absolute; width: 64%; height: 70%; bottom: 5%; left: 18%; background: radial-gradient(circle, rgba(110, 86, 207, 0.30) 0%, transparent 70%); filter: blur(55px); pointer-events: none; }
+        .phone { position: relative; background: linear-gradient(160deg, #272536, #0d0c14); padding: 8px; border-radius: 36px; border: 1px solid rgba(255,255,255,0.13); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.95); }
+        .phone-screen { position: relative; aspect-ratio: 9/16; border-radius: 29px; overflow: hidden; background: #0B0A12; display: flex; flex-direction: column; justify-content: space-between; }
         .phone-main { width: min(58vw, 300px); z-index: 3; }
         .phone-side { width: min(34vw, 210px); display: none; opacity: .9; }
         .phone-side.l { transform: rotate(-6deg) translateY(-10px); }
         .phone-side.r { transform: rotate(6deg) translateY(-10px); }
         @media (min-width: 760px) { .phone-side { display: block; } }
         .notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 32%; height: 17px; border-radius: 12px; background: #000; z-index: 5; }
-        .tag { position: absolute; top: 14px; left: 12px; z-index: 4; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: rgba(0,0,0,0.72); border: 1px solid rgba(255,255,255,0.16); color: #fff; backdrop-filter: blur(6px); }
-        .tag.hot { background: var(--grad-cta); border-color: transparent; top: 38px; }
-        .sound-btn { position: absolute; right: 12px; bottom: 12px; z-index: 5; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+        .tag { position: absolute; top: 14px; left: 12px; z-index: 4; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgba(9,9,11,0.78); border: 1px solid rgba(255,255,255,0.14); color: #fff; backdrop-filter: blur(6px); }
+        .tag.hot { background: var(--accent); border-color: rgba(255,255,255,0.2); top: 38px; }
+        .sound-btn { position: absolute; right: 12px; bottom: 12px; z-index: 5; width: 34px; height: 34px; border-radius: 50%; background: rgba(9,9,11,0.75); border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; color: #fff; }
         .video-slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .video-placeholder { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; background: radial-gradient(circle at 50% 35%, rgba(139,92,246,0.25), rgba(9,9,13,0.96)); }
-        .chip { display: none; position: absolute; z-index: 6; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 99px; background: rgba(17,17,20,0.92); border: 1px solid var(--border-2); font-size: 12px; font-weight: 600; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
-        .chip i { width: 22px; height: 22px; border-radius: 7px; background: var(--glow-soft); color: var(--accent-3); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; }
+        .video-placeholder { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; background: radial-gradient(circle at 50% 35%, rgba(110, 86, 207, 0.22), rgba(9,9,11,0.96)); }
+        .chip { display: none; position: absolute; z-index: 6; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 99px; background: rgba(18, 17, 26, 0.92); border: 1px solid var(--border-2); font-size: 12px; font-weight: 600; box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+        .chip .c-ic { width: 22px; height: 22px; border-radius: 7px; background: var(--accent-tint); color: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; }
         @media (min-width: 920px) { .chip { display: inline-flex; } }
         .c1 { top: 14%; left: 5%; } .c2 { top: 12%; right: 5%; } .c3 { bottom: 20%; left: 3%; } .c4 { bottom: 16%; right: 4%; } .c5 { top: 48%; right: 2%; }
 
         /* Marquee */
         .marquee { border-y: 1px solid var(--border); background: var(--bg-2); padding: 14px 0; overflow: hidden; white-space: nowrap; }
-        .marquee-track { display: inline-flex; gap: 28px; animation: mq 28s linear infinite; font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-        .marquee-track span::after { content: "•"; color: var(--accent-2); margin-left: 28px; }
+        .marquee-track { display: inline-flex; gap: 28px; animation: mq 28s linear infinite; font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); }
+        .marquee-track span::after { content: "•"; color: var(--accent-soft); margin-left: 28px; }
         @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
         /* Sections */
         .section { padding: clamp(68px, 8vw, 108px) 0; position: relative; }
-        .section.alt { background: var(--bg-2); }
+        .section.alt { background: linear-gradient(180deg, #0D0C14 0%, #09090B 100%); }
         .section.line { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
         .head { text-align: center; max-width: 760px; margin: 0 auto 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-        h2.h2 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-        .card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); }
-        .ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(139,92,246,0.12); border: 1px solid rgba(168,85,247,0.26); color: var(--accent-3); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; flex-shrink: 0; }
-        .ic.neutral { background: var(--surface-3); border-color: var(--border-2); color: var(--text); }
+        h2.h2 { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+        .card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); transition: border-color .2s ease, transform .2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .card:hover { border-color: rgba(158,140,252,0.22); }
+        .ic { width: 42px; height: 42px; border-radius: 11px; background: var(--accent-tint); border: 1px solid var(--accent-border); color: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ic.neutral { background: rgba(255,255,255,0.04); border-color: var(--border-2); color: var(--text-2); }
 
         /* Grids */
         .pains { display: grid; grid-template-columns: 1fr; gap: 14px; }
         @media (min-width: 640px) { .pains { grid-template-columns: 1fr 1fr; } }
-        .pain { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+        .pain { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
         .pain h3 { font-size: var(--fs-h3); font-weight: 700; }
         .pain p { font-size: var(--fs-sm); color: var(--muted); }
         .pivot { text-align: center; max-width: 780px; margin: 42px auto 34px; display: flex; flex-direction: column; gap: 10px; }
-        .pivot strong { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); letter-spacing: -.02em; }
+        .pivot strong { font-size: clamp(1.25rem, 1rem + 1vw, 1.65rem); letter-spacing: -.02em; }
         .pivot p { color: var(--muted); font-size: var(--fs-sm); }
 
         /* Interactive Window (.nf-win) */
-        .nf-win { border-radius: 22px; background: linear-gradient(180deg, #141418, #0b0b0e); border: 1px solid var(--border-2); box-shadow: var(--shadow); overflow: hidden; }
+        .nf-win { border-radius: 22px; background: linear-gradient(180deg, #14131E, #0B0A10); border: 1px solid var(--border-2); box-shadow: var(--shadow); overflow: hidden; }
         .nf-top { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
         .nf-dots { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); font-weight: 600; }
         .nf-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
         .nf-body { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 22px; }
         @media (min-width: 860px) { .nf-body { grid-template-columns: 1.05fr .95fr; align-items: center; } }
         .nf-steps { display: flex; flex-direction: column; gap: 9px; }
-        .nf-step { text-align: left; padding: 13px 15px; border-radius: 13px; border: 1px solid var(--border); background: rgba(255,255,255,0.02); transition: all .18s; }
-        .nf-step.active { border-color: rgba(168,85,247,0.55); background: rgba(139,92,246,0.12); }
+        .nf-step { text-align: left; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.02); transition: all .18s; }
+        .nf-step.active { border-color: var(--accent-border); background: var(--accent-tint); }
         .nf-step b { display: block; font-size: var(--fs-sm); color: var(--text); }
         .nf-step span { display: block; font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
-        .nf-panel { background: #09090c; border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-height: 270px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; }
+        .nf-panel { background: #09090D; border: 1px solid var(--border); border-radius: 16px; padding: 26px; min-height: 270px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; }
 
         /* Demo Grid */
         .ba2 { padding: 22px; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; margin-bottom: 24px; }
@@ -171,7 +182,7 @@
         @media (min-width: 720px) { .demo-grid { grid-template-columns: 1fr 1fr; } }
         @media (min-width: 1040px) { .demo-grid { grid-template-columns: repeat(4, 1fr); } }
         .demo-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-        .demo-vid { position: relative; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; background: #09090d; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+        .demo-vid { position: relative; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; background: #0B0A12; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
         .demo-card h3 { font-size: 15px; font-weight: 700; }
         .demo-card p { font-size: 13px; color: var(--muted); }
         .pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -182,29 +193,29 @@
         @media (min-width: 720px) { .steps4 { grid-template-columns: 1fr 1fr; } }
         @media (min-width: 1040px) { .steps4 { grid-template-columns: repeat(4, 1fr); } }
         .step-card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-        .step-num { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--accent-3); }
-        .step-num b { width: 24px; height: 24px; border-radius: 7px; background: var(--grad-cta); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+        .step-num { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--accent-soft); }
+        .step-num b { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
 
         /* Bento Features */
         .fx { display: grid; grid-template-columns: 1fr; gap: 14px; }
         @media (min-width: 640px) { .fx { grid-template-columns: 1fr 1fr; } }
         @media (min-width: 1040px) { .fx { grid-template-columns: repeat(4, 1fr); } .fx .w2 { grid-column: span 2; } }
         .fx-card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-        .fx-new { align-self: flex-start; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--grad-cta); color: #fff; letter-spacing: .04em; }
+        .fx-new { align-self: flex-start; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--accent-tint); border: 1px solid var(--accent-border); color: var(--accent-soft); letter-spacing: .05em; }
         .fx-more { margin-top: 26px; padding: 22px; }
         .fx-more ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 18px; margin-top: 14px; font-size: 13px; color: var(--text-2); }
         .fx-more li::before { content: "✓ "; color: var(--success); font-weight: 800; }
 
         /* Gallery */
-        .tabs { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px; }
-        .tab-btn { padding: 9px 16px; border-radius: 11px; font-size: 13px; font-weight: 700; color: var(--muted); transition: all .18s; }
-        .tab-btn.active { background: var(--grad-cta); color: #fff; }
+        .tabs { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 5px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px; }
+        .tab-btn { padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); transition: all .18s; }
+        .tab-btn.active { background: var(--accent); color: #fff; }
         .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         @media (min-width: 640px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
         @media (min-width: 1040px) { .gal { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
         .gi { position: relative; aspect-ratio: 9/16; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; }
-        .gi .hot { position: absolute; top: 8px; left: 8px; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--grad-cta); color: #fff; }
-        .gi figcaption { position: relative; z-index: 2; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+        .gi .hot { position: absolute; top: 8px; left: 8px; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--accent); color: #fff; }
+        .gi figcaption { position: relative; z-index: 2; font-size: 12px; font-weight: 600; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
         .niche { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
         .niche li { padding: 16px; }
         .niche b { display: block; font-size: 14px; margin-bottom: 4px; }
@@ -219,16 +230,16 @@
         table.cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); text-align: left; }
         table.cmp th, table.cmp td { padding: 15px 18px; border-bottom: 1px solid var(--border); }
         table.cmp th { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; }
-        table.cmp td:last-child, table.cmp th:last-child { background: rgba(139,92,246,0.08); color: var(--text); font-weight: 600; }
+        table.cmp td:last-child, table.cmp th:last-child { background: rgba(110, 86, 207, 0.08); color: var(--text); font-weight: 600; }
 
         /* Pricing */
         .price-wrap { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
         @media (min-width: 920px) { .price-wrap { grid-template-columns: 1.1fr .9fr; } }
-        .price { padding: clamp(24px, 4vw, 38px); border-color: rgba(168,85,247,0.35); }
-        .price-num { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.3rem); font-weight: 800; letter-spacing: -.03em; margin: 8px 0; }
+        .price { padding: clamp(24px, 4vw, 38px); border-color: var(--accent-border); }
+        .price-num { font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; margin: 8px 0; }
         .ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
         .ladder li { padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-2); font-size: 12px; color: var(--muted); }
-        .ladder li.active { border-color: var(--accent-2); background: rgba(139,92,246,0.14); color: var(--text); }
+        .ladder li.active { border-color: var(--accent-border); background: var(--accent-tint); color: var(--text); }
         .inc { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 18px 0 22px; font-size: 14px; color: var(--text-2); }
         .inc li::before { content: "✓ "; color: var(--success); font-weight: 800; }
         .trust { display: flex; flex-direction: column; gap: 14px; }
@@ -239,14 +250,14 @@
         /* FAQ */
         .faq { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
         .qa { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; }
-        .qa[open] { border-color: rgba(168,85,247,0.4); background: var(--surface-2); }
-        .qa summary { font-weight: 700; font-size: var(--fs-sm); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-        .qa summary::after { content: "+"; font-size: 18px; color: var(--accent-3); }
+        .qa[open] { border-color: var(--accent-border); background: var(--surface-2); }
+        .qa summary { font-weight: 600; font-size: var(--fs-sm); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        .qa summary::after { content: "+"; font-size: 18px; color: var(--accent-soft); }
         .qa[open] summary::after { content: "−"; }
         .qa p { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
 
         /* Final CTA & Footer */
-        .final { padding: clamp(88px, 10vw, 130px) 0; text-align: center; background: radial-gradient(60% 60% at 50% 100%, rgba(124,58,237,0.28) 0%, transparent 75%); }
+        .final { position: relative; padding: clamp(88px, 10vw, 130px) 0; text-align: center; overflow: hidden; background: radial-gradient(60% 60% at 50% 100%, rgba(110, 86, 207, 0.22) 0%, transparent 75%); }
         footer { border-top: 1px solid var(--border); padding: 42px 0; background: var(--bg-2); font-size: var(--fs-xs); color: var(--muted); }
         .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
         .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -260,7 +271,7 @@
         <div class="wrap">
             <a class="brand" href="#">
                 <span class="brand-logo">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                 </span>
                 <span>Flow Content Studio</span>
             </a>
@@ -277,9 +288,27 @@
     </header>
 
     <main>
-        <!-- HERO -->
+        <!-- HERO WITH LAYERED INDIGO WAVE -->
         <section class="hero">
             <div class="hero-bg"></div>
+            <div class="hero-grid"></div>
+            <svg class="hero-wave" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6E56CF" stop-opacity="0.22"/>
+                        <stop offset="55%" stop-color="#3B2B78" stop-opacity="0.12"/>
+                        <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#9E8CFC" stop-opacity="0.14"/>
+                        <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0,180 C320,90 620,290 960,190 C1180,125 1320,160 1440,210 L1440,620 L0,620 Z" fill="url(#waveGrad1)"/>
+                <path d="M0,290 C380,380 760,160 1120,260 C1280,305 1380,275 1440,250 L1440,620 L0,620 Z" fill="url(#waveGrad2)"/>
+                <path d="M0,180 C320,90 620,290 960,190 C1180,125 1320,160 1440,210" fill="none" stroke="rgba(158,140,252,0.18)" stroke-width="1.2"/>
+            </svg>
+
             <div class="wrap hero-inner">
                 <span class="badge"><span class="dot"></span>Harga early access · <b>Rp99.000</b></span>
 
@@ -312,25 +341,39 @@
                     <li>Bisa di HP &amp; laptop</li>
                 </ul>
 
-                <!-- 3-PHONE STAGE (Placeholder untuk Video Anda) -->
+                <!-- 3-PHONE STAGE -->
                 <div class="stage">
                     <span class="stage-glow"></span>
 
-                    <!-- Chip Floating -->
-                    <span class="chip c1"><i>Aa</i> Caption kata kunci</span>
-                    <span class="chip c2"><i>%</i> Angka besar animasi</span>
-                    <span class="chip c3"><i>Rp</i> Kartu harga &amp; CTA</span>
-                    <span class="chip c4"><i>⚡</i> Storyboard &amp; 10 POV</span>
-                    <span class="chip c5"><i>✂</i> Potong jeda &amp; “eee”</span>
+                    <!-- Crisp SVG Floating Chips (No Emojis) -->
+                    <span class="chip c1">
+                        <span class="c-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+                        Caption kata kunci
+                    </span>
+                    <span class="chip c2">
+                        <span class="c-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+                        Angka besar animasi
+                    </span>
+                    <span class="chip c3">
+                        <span class="c-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                        Kartu harga &amp; CTA
+                    </span>
+                    <span class="chip c4">
+                        <span class="c-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                        Storyboard &amp; 10 POV
+                    </span>
+                    <span class="chip c5">
+                        <span class="c-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span>
+                        Potong jeda &amp; “eee”
+                    </span>
 
                     <!-- Left Phone -->
                     <div class="phone phone-side l">
                         <div class="phone-screen">
                             <span class="tag">Video produk</span>
-                            <!-- GANTI src="" DENGAN LINK VIDEO MP4 ANDA -->
                             <video class="video-slot" muted loop playsinline data-placeholder="hero-left"></video>
                             <div class="video-placeholder">
-                                <span style="font-size:11px; color:var(--accent-3); font-weight:700;">PLACEHOLDER VIDEO 1</span>
+                                <span style="font-size:11px; color:var(--accent-soft); font-weight:700;">PLACEHOLDER VIDEO 1</span>
                                 <b style="font-size:14px; margin-top:4px;">Video Produk</b>
                                 <span style="font-size:11px; color:var(--muted); margin-top:4px;">Isi src video MP4 di sini</span>
                             </div>
@@ -342,14 +385,15 @@
                         <div class="phone-screen">
                             <span class="notch"></span>
                             <span class="tag hot">Video ngomong</span>
-                            <!-- GANTI src="" DENGAN LINK VIDEO MP4 UTAMA ANDA -->
                             <video id="heroMainVideo" class="video-slot" muted loop playsinline data-placeholder="hero-main"></video>
                             <div class="video-placeholder">
-                                <span style="font-size:11px; color:var(--accent-3); font-weight:700;">PLACEHOLDER VIDEO UTAMA (9:16)</span>
+                                <span style="font-size:11px; color:var(--accent-soft); font-weight:700;">PLACEHOLDER VIDEO UTAMA (9:16)</span>
                                 <b style="font-size:17px; margin-top:6px;">Flow Content Studio</b>
-                                <span style="font-size:12px; color:var(--text-2); margin-top:4px;">Nyalakan suara / tempel link MP4</span>
+                                <span style="font-size:12px; color:var(--text-2); margin-top:4px;">Tempel link MP4 di slot ini</span>
                             </div>
-                            <button type="button" class="sound-btn" onclick="toggleHeroSound()" title="Nyalakan suara">🔊</button>
+                            <button type="button" class="sound-btn" onclick="toggleHeroSound()" title="Nyalakan suara" aria-label="Nyalakan suara">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                            </button>
                         </div>
                     </div>
 
@@ -357,10 +401,9 @@
                     <div class="phone phone-side r">
                         <div class="phone-screen">
                             <span class="tag">1 video banyak gaya</span>
-                            <!-- GANTI src="" DENGAN LINK VIDEO MP4 ANDA -->
                             <video class="video-slot" muted loop playsinline data-placeholder="hero-right"></video>
                             <div class="video-placeholder">
-                                <span style="font-size:11px; color:var(--accent-3); font-weight:700;">PLACEHOLDER VIDEO 3</span>
+                                <span style="font-size:11px; color:var(--accent-soft); font-weight:700;">PLACEHOLDER VIDEO 3</span>
                                 <b style="font-size:14px; margin-top:4px;">Banyak Gaya</b>
                                 <span style="font-size:11px; color:var(--muted); margin-top:4px;">Isi src video MP4 di sini</span>
                             </div>
@@ -388,7 +431,7 @@
             </div>
         </div>
 
-        <!-- 1. MASALAH + INTERACTIVE 5-STEP -->
+        <!-- 1. MASALAH -->
         <section id="masalah" class="section">
             <div class="wrap">
                 <div class="head">
@@ -399,22 +442,22 @@
 
                 <div class="pains">
                     <article class="card pain">
-                        <div class="ic">⏱</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                         <h3>Ngedit motion graphics makan berjam-jam</h3>
                         <p>Pasang keyframe, animasi teks kata per kata, dan potong jeda diam bikin capek sebelum sempat posting.</p>
                     </article>
                     <article class="card pain">
-                        <div class="ic">💸</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
                         <h3>Sewa editor itu mahal</h3>
                         <p>Biaya edit satu video motion graphics bisa ratusan ribu rupiah, belum termasuk revisi dan waktu tunggu.</p>
                     </article>
                     <article class="card pain">
-                        <div class="ic">🧩</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
                         <h3>Software editing ribet dipelajari</h3>
                         <p>After Effects dan software desktop butuh PC spek tinggi dan waktu belajar berbulan-bulan.</p>
                     </article>
                     <article class="card pain">
-                        <div class="ic">📱</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
                         <h3>Akhirnya posting seadanya</h3>
                         <p>Ide konten bagus jadi tenggelam karena tampilannya polos tanpa hook visual yang kuat.</p>
                     </article>
@@ -429,33 +472,18 @@
                 <div class="nf-win">
                     <div class="nf-top">
                         <span class="nf-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i><span style="margin-left:8px;">flow-content-studio</span></span>
-                        <span style="font-size:12px; color:var(--accent-3); font-weight:700;">Alur Otomatis 5 Langkah</span>
+                        <span style="font-size:12px; color:var(--accent-soft); font-weight:600;">Alur Otomatis 5 Langkah</span>
                     </div>
                     <div class="nf-body">
                         <div class="nf-steps">
-                            <button type="button" class="nf-step active" id="nfBtn1" onclick="setNfStep(1)">
-                                <b>1 Upload video atau info produk</b>
-                                <span>MP4/MOV/WEBM mentah atau foto produk + harga</span>
-                            </button>
-                            <button type="button" class="nf-step" id="nfBtn2" onclick="setNfStep(2)">
-                                <b>2 Pilih gaya (atau racik Storyboard)</b>
-                                <span>69 gaya video, 11 produk, 11 niche, atau 10 POV Affiliate</span>
-                            </button>
-                            <button type="button" class="nf-step" id="nfBtn3" onclick="setNfStep(3)">
-                                <b>3 AI menyusun + potong jeda</b>
-                                <span>Caption kata kunci, angka besar &amp; kamera otomatis</span>
-                            </button>
-                            <button type="button" class="nf-step" id="nfBtn4" onclick="setNfStep(4)">
-                                <b>4 Masih bisa diedit teks &amp; gaya</b>
-                                <span>Ubah gaya 1 klik atau revisi via Sutradara AI</span>
-                            </button>
-                            <button type="button" class="nf-step" id="nfBtn5" onclick="setNfStep(5)">
-                                <b>5 Siap posting</b>
-                                <span>Render langsung di browser HP &amp; laptop</span>
-                            </button>
+                            <button type="button" class="nf-step active" id="nfBtn1" onclick="setNfStep(1)"><b>1 Upload video atau info produk</b><span>MP4/MOV/WEBM mentah atau foto produk + harga</span></button>
+                            <button type="button" class="nf-step" id="nfBtn2" onclick="setNfStep(2)"><b>2 Pilih gaya (atau racik Storyboard)</b><span>69 gaya video, 11 produk, 11 niche, atau 10 POV Affiliate</span></button>
+                            <button type="button" class="nf-step" id="nfBtn3" onclick="setNfStep(3)"><b>3 AI menyusun + potong jeda</b><span>Caption kata kunci, angka besar &amp; kamera otomatis</span></button>
+                            <button type="button" class="nf-step" id="nfBtn4" onclick="setNfStep(4)"><b>4 Masih bisa diedit teks &amp; gaya</b><span>Ubah gaya 1 klik atau revisi via Sutradara AI</span></button>
+                            <button type="button" class="nf-step" id="nfBtn5" onclick="setNfStep(5)"><b>5 Siap posting</b><span>Render langsung di browser HP &amp; laptop</span></button>
                         </div>
                         <div class="nf-panel" id="nfPanel">
-                            <div class="ic">⬆</div>
+                            <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
                             <h3>1. Upload video mentah atau foto produk</h3>
                             <p style="font-size:14px; color:var(--muted); max-width:360px;">Masukkan rekaman kamera HP Anda atau gunakan mode Produk tanpa tampil wajah.</p>
                         </div>
@@ -464,7 +492,7 @@
             </div>
         </section>
 
-        <!-- 2. DEMO GALLERY (Placeholder Video Cards) -->
+        <!-- 2. DEMO GALLERY -->
         <section id="demo" class="section alt line">
             <div class="wrap">
                 <div class="head">
@@ -473,9 +501,8 @@
                     <p class="lead">Tempel link video MP4 hasil render Anda pada slot placeholder di bawah ini untuk ditampilkan langsung ke calon pembeli.</p>
                 </div>
 
-                <!-- Before/After Top Card -->
                 <div class="card ba2">
-                    <div style="aspect-ratio:16/9; border-radius:14px; background:#09090d; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; padding:20px; text-align:center;">
+                    <div style="aspect-ratio:16/9; border-radius:14px; background:#09090D; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; padding:20px; text-align:center;">
                         <div>
                             <span class="badge" style="margin-bottom:8px;">PLACEHOLDER BEFORE → AFTER VIDEO</span>
                             <div style="font-weight:700; font-size:15px;">Video Mentah vs Hasil Flow Content Studio</div>
@@ -483,7 +510,7 @@
                         </div>
                     </div>
                     <div style="display:flex; flex-direction:column; gap:12px;">
-                        <h3 style="font-size:22px; font-weight:800;">Rekaman yang sama, sebelum dan sesudah.</h3>
+                        <h3 style="font-size:22px; font-weight:700;">Rekaman yang sama, sebelum dan sesudah.</h3>
                         <p style="font-size:14px; color:var(--muted);">Jeda diam terpotong, caption kata kunci muncul sinkron, ditambah animasi angka, latar, dan storyboard terstruktur.</p>
                         <div class="pills">
                             <span class="pill">Auto Motion V.10</span>
@@ -494,37 +521,24 @@
                     </div>
                 </div>
 
-                <!-- 8 Demo Video Cards (Placeholders) -->
                 <div class="demo-grid">
                     <article class="card demo-card">
-                        <div class="demo-vid">
-                            <span class="tag">Demo 1 · 69 Gaya</span>
-                            <div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #1]</div>
-                        </div>
+                        <div class="demo-vid"><span class="tag">Demo 1 · 69 Gaya</span><div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #1]</div></div>
                         <h3>69 gaya motion siap pakai</h3>
                         <p>Satu rekaman bisa diubah ke berbagai gaya visual dalam hitungan detik.</p>
                     </article>
                     <article class="card demo-card">
-                        <div class="demo-vid">
-                            <span class="tag">Demo 2 · Glow Editorial</span>
-                            <div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #2]</div>
-                        </div>
+                        <div class="demo-vid"><span class="tag">Demo 2 · Glow Editorial</span><div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #2]</div></div>
                         <h3>1 rekaman jadi banyak gaya</h3>
                         <p>Ganti warna, font, dan efek latar belakang sekali ketuk.</p>
                     </article>
                     <article class="card demo-card">
-                        <div class="demo-vid">
-                            <span class="tag">Demo 3 · Produk</span>
-                            <div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #3]</div>
-                        </div>
+                        <div class="demo-vid"><span class="tag">Demo 3 · Produk</span><div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #3]</div></div>
                         <h3>Iklan produk tanpa wajah</h3>
                         <p>Cukup foto produk + USP + harga, langsung jadi iklan promo.</p>
                     </article>
                     <article class="card demo-card">
-                        <div class="demo-vid">
-                            <span class="tag">Demo 4 · Affiliate</span>
-                            <div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #4]</div>
-                        </div>
+                        <div class="demo-vid"><span class="tag">Demo 4 · Affiliate</span><div style="margin:auto; text-align:center; font-size:12px; color:var(--muted);">[Placeholder Video MP4 #4]</div></div>
                         <h3>10 POV Affiliate &amp; Storyboard</h3>
                         <p>Fitur bawaan Flow Content Studio untuk racik 10 sudut pandang jualan.</p>
                     </article>
@@ -541,26 +555,10 @@
                     <p class="lead">Dari video mentah atau ide produk sampai video siap posting, semuanya di satu tempat.</p>
                 </div>
                 <div class="steps4">
-                    <article class="card step-card">
-                        <span class="step-num"><b>1</b> Langkah satu</span>
-                        <h3>Upload video atau isi info produk</h3>
-                        <p style="font-size:14px; color:var(--muted);">Pilih mode Video Ngomong, mode Produk, atau masuk ke Storyboard &amp; Affiliate.</p>
-                    </article>
-                    <article class="card step-card">
-                        <span class="step-num"><b>2</b> Langkah dua</span>
-                        <h3>Pilih gaya, atau biarkan AI memilih</h3>
-                        <p style="font-size:14px; color:var(--muted);">Tersedia 69 gaya video, 11 gaya produk, 11 paket niche, plus tombol Otomatis.</p>
-                    </article>
-                    <article class="card step-card">
-                        <span class="step-num"><b>3</b> Langkah tiga</span>
-                        <h3>AI menyusun &amp; memotong jeda</h3>
-                        <p style="font-size:14px; color:var(--muted);">Jeda diam terpotong otomatis, caption kata kunci &amp; angka besar langsung terpasang.</p>
-                    </article>
-                    <article class="card step-card">
-                        <span class="step-num"><b>4</b> Langkah empat</span>
-                        <h3>Cek, edit seperlunya, download</h3>
-                        <p style="font-size:14px; color:var(--muted);">Ubah teks, posisi, atau minta revisi ke Sutradara AI lalu render langsung di browser.</p>
-                    </article>
+                    <article class="card step-card"><span class="step-num"><b>1</b> Langkah satu</span><h3>Upload video atau isi info produk</h3><p style="font-size:14px; color:var(--muted);">Pilih mode Video Ngomong, mode Produk, atau masuk ke Storyboard &amp; Affiliate.</p></article>
+                    <article class="card step-card"><span class="step-num"><b>2</b> Langkah dua</span><h3>Pilih gaya, atau biarkan AI memilih</h3><p style="font-size:14px; color:var(--muted);">Tersedia 69 gaya video, 11 gaya produk, 11 paket niche, plus tombol Otomatis.</p></article>
+                    <article class="card step-card"><span class="step-num"><b>3</b> Langkah tiga</span><h3>AI menyusun &amp; memotong jeda</h3><p style="font-size:14px; color:var(--muted);">Jeda diam terpotong otomatis, caption kata kunci &amp; angka besar langsung terpasang.</p></article>
+                    <article class="card step-card"><span class="step-num"><b>4</b> Langkah empat</span><h3>Cek, edit seperlunya, download</h3><p style="font-size:14px; color:var(--muted);">Ubah teks, posisi, atau minta revisi ke Sutradara AI lalu render langsung di browser.</p></article>
                 </div>
             </div>
         </section>
@@ -580,22 +578,22 @@
                         <p style="font-size:14px; color:var(--muted);">Ganti gaya seluruh video dari 69+ tema dalam 1 klik tanpa harus memproses ulang dari awal.</p>
                     </article>
                     <article class="card fx-card">
-                        <div class="ic">🎬</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
                         <h3>Storyboard Director Pro</h3>
                         <p style="font-size:13px; color:var(--muted);">Mode Basic &amp; Advanced untuk menyusun naskah multi-scene &amp; prompt video AI.</p>
                     </article>
                     <article class="card fx-card">
-                        <div class="ic">⚡</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                         <h3>One Klik Affiliate 10 POV</h3>
                         <p style="font-size:13px; color:var(--muted);">60+ katalog winning product siap racik 10 POV konten berbeda sekali klik.</p>
                     </article>
                     <article class="card fx-card">
-                        <div class="ic">Aa</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></div>
                         <h3>Caption kata kunci</h3>
                         <p style="font-size:13px; color:var(--muted);">Kata penting otomatis di-highlight dengan efek glow, pill, atau brutal box.</p>
                     </article>
                     <article class="card fx-card">
-                        <div class="ic">🎥</div>
+                        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
                         <h3>Ganti angle kamera</h3>
                         <p style="font-size:13px; color:var(--muted);">Gerak kamera wide, punch-in, close-up, dan pan otomatis per kalimat.</p>
                     </article>
@@ -659,7 +657,7 @@
                             <button type="button" class="nf-step" id="edBtn4" onclick="setEdStep(4)"><b>4 Sutradara AI &amp; Render</b><span>Minta revisi via chat lalu download video langsung</span></button>
                         </div>
                         <div class="nf-panel" id="edPanel">
-                            <div class="ic">✂</div>
+                            <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
                             <h3>Potong Jeda Diam Otomatis</h3>
                             <p style="font-size:13px; color:var(--muted);">0:03 diam 1.2 dtk · 0:09 diam 0.8 dtk — Otomatis dilewati saat preview &amp; render.</p>
                         </div>
@@ -676,12 +674,12 @@
                     <h2 class="h2">Dibuat untuk yang butuh konten <span class="grad">cepat jadi.</span></h2>
                 </div>
                 <div class="aud">
-                    <article class="card"><div class="ic">🏪</div><h3>UMKM &amp; pemilik usaha</h3><p style="font-size:14px; color:var(--muted);">Bikin video promo produk dan edukasi pelanggan tanpa harus rekrut tim editor.</p></article>
-                    <article class="card"><div class="ic">🛒</div><h3>Seller online</h3><p style="font-size:14px; color:var(--muted);">Ubah foto produk jadi video iklan motion graphic siap upload ke TikTok &amp; IG.</p></article>
-                    <article class="card"><div class="ic">⚡</div><h3>Affiliate</h3><p style="font-size:14px; color:var(--muted);">Sudah ada mode One Klik Affiliate 10 POV + 60 winning products siap pakai.</p></article>
-                    <article class="card"><div class="ic">🎥</div><h3>Kreator konten</h3><p style="font-size:14px; color:var(--muted);">Edit video talking-head jauh lebih cepat dengan potong jeda &amp; caption otomatis.</p></article>
-                    <article class="card"><div class="ic">🎓</div><h3>Coach, mentor &amp; edukator</h3><p style="font-size:14px; color:var(--muted);">Jelaskan materi dengan angka besar animasi dan caption yang mudah diikuti.</p></article>
-                    <article class="card"><div class="ic">🏢</div><h3>Agensi &amp; social media manager</h3><p style="font-size:14px; color:var(--muted);">Rancang storyboard klien sekaligus produksi video motion graphic dalam satu tool.</p></article>
+                    <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>UMKM &amp; pemilik usaha</h3><p style="font-size:14px; color:var(--muted);">Bikin video promo produk dan edukasi pelanggan tanpa harus rekrut tim editor.</p></article>
+                    <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><h3>Seller online</h3><p style="font-size:14px; color:var(--muted);">Ubah foto produk jadi video iklan motion graphic siap upload ke TikTok &amp; IG.</p></article>
+                    <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Affiliate</h3><p style="font-size:14px; color:var(--muted);">Sudah ada mode One Klik Affiliate 10 POV + 60 winning products siap pakai.</p></article>
+                    <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div><h3>Kreator konten</h3><p style="font-size:14px; color:var(--muted);">Edit video talking-head jauh lebih cepat dengan potong jeda &amp; caption otomatis.</p></article>
+                    <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>Coach, mentor &amp; edukator</h3><p style="font-size:14px; color:var(--muted);">Jelaskan materi dengan angka besar animasi dan caption yang mudah diikuti.</p></article>
+                    <article class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><h3>Agensi &amp; social media manager</h3><p style="font-size:14px; color:var(--muted);">Rancang storyboard klien sekaligus produksi video motion graphic dalam satu tool.</p></article>
                 </div>
             </div>
         </section>
@@ -741,10 +739,10 @@
                     </div>
 
                     <ul class="trust">
-                        <li class="card"><div class="ic neutral">🔒</div><div><b>Pembayaran aman</b><span>Checkout cepat &amp; terverifikasi.</span></div></li>
-                        <li class="card"><div class="ic neutral">⚡</div><div><b>Langsung bisa dibuka</b><span>Akses langsung aktif setelah konfirmasi pembayaran.</span></div></li>
-                        <li class="card"><div class="ic neutral">🌐</div><div><b>Tanpa install</b><span>Cukup buka lewat browser di HP atau laptop.</span></div></li>
-                        <li class="card"><div class="ic neutral">💼</div><div><b>Hasil milikmu</b><span>Bebas dipakai untuk jualan pribadi maupun jasa klien.</span></div></li>
+                        <li class="card"><div class="ic neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><b>Pembayaran aman</b><span>Checkout cepat &amp; terverifikasi.</span></div></li>
+                        <li class="card"><div class="ic neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><b>Langsung bisa dibuka</b><span>Akses langsung aktif setelah konfirmasi pembayaran.</span></div></li>
+                        <li class="card"><div class="ic neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div><b>Tanpa install</b><span>Cukup buka lewat browser di HP atau laptop.</span></div></li>
+                        <li class="card"><div class="ic neutral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Hasil milikmu</b><span>Bebas dipakai untuk jualan pribadi maupun jasa klien.</span></div></li>
                     </ul>
                 </div>
             </div>
@@ -789,7 +787,7 @@
             <div class="foot-top">
                 <a class="brand" href="#">
                     <span class="brand-logo">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                     </span>
                     <span>Flow Content Studio</span>
                 </a>
@@ -814,16 +812,26 @@
             if (v) v.muted = !v.muted;
         }
 
+        const SVG_ICONS = {
+            upload: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+            palette: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+            cut: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
+            sliders: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
+            download: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+            type: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+            cpu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>'
+        };
+
         function setNfStep(n) {
             for (let i = 1; i <= 5; i++) {
                 document.getElementById('nfBtn' + i).classList.toggle('active', i === n);
             }
             const map = {
-                1: ["⬆", "1. Upload video mentah atau foto produk", "Masukkan rekaman kamera HP Anda atau gunakan mode Produk tanpa tampil wajah."],
-                2: ["🎨", "2. Pilih 69+ gaya atau racik Storyboard", "Pilih dari 69 gaya video, 11 produk, 11 niche, atau mode Affiliate 10 POV."],
-                3: ["✂", "3. AI menyusun + potong jeda diam", "Caption kata kunci, angka besar animasi, dan gerak kamera tersusun otomatis."],
-                4: ["✨", "4. Edit teks & ubah gaya 1 klik", "Ubah gaya visual atau minta revisi langsung lewat Sutradara AI."],
-                5: ["⬇", "5. Render di browser & siap posting", "Download video MP4/WebM langsung dari HP atau laptop Anda."]
+                1: [SVG_ICONS.upload, "1. Upload video mentah atau foto produk", "Masukkan rekaman kamera HP Anda atau gunakan mode Produk tanpa tampil wajah."],
+                2: [SVG_ICONS.palette, "2. Pilih 69+ gaya atau racik Storyboard", "Pilih dari 69 gaya video, 11 produk, 11 niche, atau mode Affiliate 10 POV."],
+                3: [SVG_ICONS.cut, "3. AI menyusun + potong jeda diam", "Caption kata kunci, angka besar animasi, dan gerak kamera tersusun otomatis."],
+                4: [SVG_ICONS.sliders, "4. Edit teks & ubah gaya 1 klik", "Ubah gaya visual atau minta revisi langsung lewat Sutradara AI."],
+                5: [SVG_ICONS.download, "5. Render di browser & siap posting", "Download video MP4/WebM langsung dari HP atau laptop Anda."]
             }[n];
             document.getElementById('nfPanel').innerHTML = `<div class="ic">${map[0]}</div><h3>${map[1]}</h3><p style="font-size:14px;color:var(--muted);max-width:360px;">${map[2]}</p>`;
         }
@@ -833,47 +841,47 @@
                 document.getElementById('edBtn' + i).classList.toggle('active', i === n);
             }
             const map = {
-                1: ["✂", "Potong Jeda Diam Otomatis", "0:03 diam 1.2 dtk · 0:09 diam 0.8 dtk — Otomatis dilewati saat preview & render."],
-                2: ["Aa", "Edit Teks, Keyword & Posisi Y", "Ubah kalimat caption, kata yang di-highlight, angka callout, dan ukuran font secara live."],
-                3: ["🎨", "Ganti Semua Gaya 1 Klik", "Pindah tema antar 69+ gaya tanpa perlu mengulang proses AI."],
-                4: ["🤖", "Sutradara AI & Render Browser", "Ketik instruksi revisi untuk AI lalu render video 9:16 / 16:9 langsung di browser."]
+                1: [SVG_ICONS.cut, "Potong Jeda Diam Otomatis", "0:03 diam 1.2 dtk · 0:09 diam 0.8 dtk — Otomatis dilewati saat preview & render."],
+                2: [SVG_ICONS.type, "Edit Teks, Keyword & Posisi Y", "Ubah kalimat caption, kata yang di-highlight, angka callout, dan ukuran font secara live."],
+                3: [SVG_ICONS.palette, "Ganti Semua Gaya 1 Klik", "Pindah tema antar 69+ gaya tanpa perlu mengulang proses AI."],
+                4: [SVG_ICONS.cpu, "Sutradara AI & Render Browser", "Ketik instruksi revisi untuk AI lalu render video 9:16 / 16:9 langsung di browser."]
             }[n];
             document.getElementById('edPanel').innerHTML = `<div class="ic">${map[0]}</div><h3>${map[1]}</h3><p style="font-size:13px;color:var(--muted);max-width:360px;">${map[2]}</p>`;
         }
 
         const GAL_DATA = {
             video: [
-                { name: "Glow Editorial", hot: true, bg: "#09090b", ac: "#a855f7" },
-                { name: "Blue Glow", hot: true, bg: "#020617", ac: "#38bdf8" },
-                { name: "Kuning Tegas", hot: true, bg: "#18181b", ac: "#facc15" },
-                { name: "Glass Oranye", hot: false, bg: "#1c1917", ac: "#fb923c" },
-                { name: "Hype Doodle", hot: false, bg: "#1e1b4b", ac: "#f43f5e" },
-                { name: "Clean Biru", hot: false, bg: "#0f172a", ac: "#2563eb" },
-                { name: "Karaoke Kuning", hot: false, bg: "#09090b", ac: "#fde047" },
-                { name: "Neo Brutal", hot: false, bg: "#18181b", ac: "#a3e635" },
-                { name: "Editorial Serif", hot: false, bg: "#1c1917", ac: "#e7e5e4" },
-                { name: "Neon Cyber", hot: false, bg: "#050510", ac: "#00f5d4" },
-                { name: "Scrapbook", hot: false, bg: "#292524", ac: "#fbbf24" },
-                { name: "Aurora Soft", hot: false, bg: "#0f172a", ac: "#c084fc" },
-                { name: "Swiss Minimal", hot: false, bg: "#111827", ac: "#ef4444" },
-                { name: "Y2K Pop", hot: false, bg: "#3b0764", ac: "#f472b6" },
-                { name: "Bold Statement", hot: false, bg: "#000000", ac: "#ffffff" },
-                { name: "Noir B&W", hot: false, bg: "#09090b", ac: "#d4d4d8" },
-                { name: "Silver Chrome", hot: false, bg: "#18181b", ac: "#e2e8f0" },
-                { name: "Podcast Serif", hot: false, bg: "#1e293b", ac: "#fbbf24" }
+                { name: "Glow Editorial", hot: true, bg: "#12101F", ac: "#9E8CFC" },
+                { name: "Blue Glow", hot: true, bg: "#0B1120", ac: "#38BDF8" },
+                { name: "Kuning Tegas", hot: true, bg: "#18181B", ac: "#FACC15" },
+                { name: "Glass Oranye", hot: false, bg: "#1C1917", ac: "#FB923C" },
+                { name: "Hype Doodle", hot: false, bg: "#1E1B4B", ac: "#F43F5E" },
+                { name: "Clean Biru", hot: false, bg: "#0F172A", ac: "#3B82F6" },
+                { name: "Karaoke Kuning", hot: false, bg: "#111114", ac: "#FDE047" },
+                { name: "Neo Brutal", hot: false, bg: "#18181B", ac: "#A3E635" },
+                { name: "Editorial Serif", hot: false, bg: "#1C1917", ac: "#E7E5E4" },
+                { name: "Neon Cyber", hot: false, bg: "#0A0C16", ac: "#2DD4BF" },
+                { name: "Scrapbook", hot: false, bg: "#292524", ac: "#FBBF24" },
+                { name: "Aurora Soft", hot: false, bg: "#0F172A", ac: "#C084FC" },
+                { name: "Swiss Minimal", hot: false, bg: "#111827", ac: "#EF4444" },
+                { name: "Y2K Pop", hot: false, bg: "#2E1065", ac: "#F472B6" },
+                { name: "Bold Statement", hot: false, bg: "#09090B", ac: "#FFFFFF" },
+                { name: "Noir B&W", hot: false, bg: "#09090B", ac: "#D4D4D8" },
+                { name: "Silver Chrome", hot: false, bg: "#18181B", ac: "#E2E8F0" },
+                { name: "Podcast Serif", hot: false, bg: "#1E293B", ac: "#FBBF24" }
             ],
             product: [
-                { name: "Agent Noir", hot: true, bg: "#09090b", ac: "#ef4444" },
-                { name: "Midnight Story", hot: true, bg: "#020617", ac: "#818cf8" },
-                { name: "Hazard Lab", hot: true, bg: "#18181b", ac: "#facc15" },
-                { name: "Tech Launch", hot: true, bg: "#030712", ac: "#06b6d4" },
-                { name: "Promo Meledak", hot: true, bg: "#450a0a", ac: "#fbbf24" },
-                { name: "Clean Studio", hot: false, bg: "#1e293b", ac: "#f8fafc" },
-                { name: "Glass Premium", hot: false, bg: "#0f172a", ac: "#c084fc" },
-                { name: "App & UI Demo", hot: false, bg: "#09090b", ac: "#3b82f6" },
-                { name: "Monokrom Garis", hot: false, bg: "#111111", ac: "#e5e5e5" },
-                { name: "Silver Chrome", hot: false, bg: "#18181b", ac: "#cbd5e1" },
-                { name: "Pastel Ceria", hot: false, bg: "#4a044e", ac: "#f9a8d4" }
+                { name: "Agent Noir", hot: true, bg: "#09090B", ac: "#EF4444" },
+                { name: "Midnight Story", hot: true, bg: "#0B1120", ac: "#818CF8" },
+                { name: "Hazard Lab", hot: true, bg: "#18181B", ac: "#FACC15" },
+                { name: "Tech Launch", hot: true, bg: "#0B1320", ac: "#22D3EE" },
+                { name: "Promo Meledak", hot: true, bg: "#2A1215", ac: "#FBBF24" },
+                { name: "Clean Studio", hot: false, bg: "#1E293B", ac: "#F8FAFC" },
+                { name: "Glass Premium", hot: false, bg: "#0F172A", ac: "#9E8CFC" },
+                { name: "App & UI Demo", hot: false, bg: "#09090B", ac: "#3B82F6" },
+                { name: "Monokrom Garis", hot: false, bg: "#111114", ac: "#E5E5E5" },
+                { name: "Silver Chrome", hot: false, bg: "#18181B", ac: "#CBD5E1" },
+                { name: "Pastel Ceria", hot: false, bg: "#2E1065", ac: "#F9A8D4" }
             ],
             niche: [
                 { name: "Bisnis & Otoritas", desc: "Bisnis, jualan, finansial, opini tegas" },
@@ -899,7 +907,7 @@
                 c.innerHTML = `<ul class="niche">${GAL_DATA.niche.map(n => `<li class="card"><b>${n.name}</b><span>${n.desc}</span></li>`).join('')}</ul>`;
             } else {
                 c.innerHTML = `<div class="gal">${GAL_DATA[tab].map(g => `
-                    <figure class="gi" style="background:linear-gradient(180deg, ${g.bg}, #050506);">
+                    <figure class="gi" style="background:linear-gradient(180deg, ${g.bg}, #09090B);">
                         ${g.hot ? '<span class="hot">HOT</span>' : ''}
                         <div style="margin:auto; font-weight:800; font-size:26px; color:${g.ac};">Aa</div>
                         <figcaption>${g.name}</figcaption>
