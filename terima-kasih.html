@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses Member — Flow Content Studio V.10 | Flowsstack Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .brand-btn { background: linear-gradient(135deg, #7c3aed 0%, #e11d48 100%); }
+        .brand-btn:hover { background: linear-gradient(135deg, #6d28d9 0%, #be123c 100%); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="font-display font-extrabold text-sm text-slate-900">Flow Content Studio V.10</a>
+            <span class="text-[11px] font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full">Flowsstack Technology</span>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-2xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <span class="inline-block text-[11px] font-extrabold uppercase text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Pembayaran Terkonfirmasi</span>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Selamat Datang di Flow Content Studio!</h1>
+                <p class="text-xs sm:text-sm text-slate-600">Masukkan email pembelian Anda untuk membuka akses aplikasi.</p>
+            </div>
+
+            <!-- Verifikasi Email -->
+            <div id="verifyBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                <label class="block text-xs font-bold text-slate-700">Email Pembelian Anda</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="email" id="verifyEmailInput" placeholder="nama@gmail.com" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:border-purple-600">
+                    <button type="button" onclick="unlockAccess()" class="brand-btn text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">Buka Akses</button>
+                </div>
+            </div>
+
+            <!-- Panel Akses Terbuka -->
+            <div id="accessUnlockedBox" class="hidden space-y-5">
+                <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-xs text-purple-900 space-y-2">
+                    <div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Panduan Buka Aplikasi Pertama Kali:</div>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li>Klik tombol <b>Buka Flow Content Studio V.10</b> di bawah.</li>
+                        <li>Jika menggunakan versi Google Apps Script dan muncul notifikasi <i>"Aplikasi ini dibuat oleh orang lain"</i>, itu normal — klik <b>Lanjutkan</b> lalu login dengan akun Google Anda.</li>
+                        <li>Semua mode (<b>Basic, Advanced, One Klik Affiliate, &amp; Motion Graphic 69+ Gaya</b>) siap digunakan.</li>
+                    </ol>
+                </div>
+
+                <!-- Ganti href ke URL deploy Google Apps Script Anda jika ingin menggunakan versi GAS -->
+                <a href="app.html" class="w-full brand-btn text-white font-black text-sm py-4 rounded-2xl shadow-lg shadow-purple-500/20 flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>Buka Flow Content Studio V.10 Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-6 text-center text-xs text-slate-500">
+        <span class="font-semibold text-slate-700">contentstudio.flowsstack.com</span> · Powered by <a href="https://www.flowsstack.id" target="_blank" rel="noopener" class="font-bold text-purple-700 hover:underline">Flowsstack Technology</a> © 2026
+    </footer>
+
+    <script>
+        function unlockAccess() {
+            const email = document.getElementById('verifyEmailInput').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Masukkan alamat email yang valid.');
+                return;
+            }
+            localStorage.setItem('flowsstack_buyer_email', email);
+            document.getElementById('accessUnlockedBox').classList.remove('hidden');
+        }
+
+        (function initAccess() {
+            const params = new URLSearchParams(window.location.search);
+            const qEmail = params.get('email') || localStorage.getItem('flowsstack_buyer_email') || '';
+            if (qEmail) {
+                document.getElementById('verifyEmailInput').value = qEmail;
+                document.getElementById('accessUnlockedBox').classList.remove('hidden');
+            }
+        })();
+    </script>
+</body>
+</html>
